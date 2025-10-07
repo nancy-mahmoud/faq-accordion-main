@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+/*variables*/
+:root{
+    /*colors*/
+    --CLR-MAIN: hsla(293, 16%, 49%, 0.86);
+    --CLR-MAIN-TRANSPARENT: hsla(293, 16%, 49%, 0.167);
+    --CLR-DARK: hsl(292, 42%, 14%);
+    --CLR-ACCENT: #AD28EB;
+    --CLR-bg: hsl(275, 100%, 97%);
+    --CLR-WHITE: white;
+
+
+    /*font*/
+    --FF: "Work Sans", sans-serif;
+
+    --FW-1: 400;
+    --FW-2: 600;
+    --FW-3: 700;
+
+    --FS-H1: 3.5rem;
+    --FS-H2: 1.125rem;
+}
+
+/*reset*/
+::selection{
+    background-color: var(--CLR-MAIN);
+}
+
+*{
+    margin: 0; 
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img, svg{
+    display: block;
+    max-width: 100%;
+}
+
+/*typography*/
+body{
+    font-family: var(--FF);
+    color: var(--CLR-DARK);
+}
+h1{
+    font-style: var(--FS-H1);
+    font-size: var(--FS-H1);
+}
+.accordion-description p{
+    color: var(--CLR-MAIN);
+    font-weight: var(--FW-1);
+}
+
+/*layout*/
+body{
+    min-height: 100dvh;
+    display: grid;
+    place-content: center;
+}
+
+main{
+    max-width: 800px;
+    padding: 2rem;
+    margin: 1rem;
+}
+
+.accordion-description p{
+    padding: 1.5rem 0;
+}
+
+
+.faq-headline{
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3.125rem;
+}
+
+
+/*components*/
+
+button{
+    cursor: pointer;
+    background-color: transparent;
+    width: 100%;
+    padding: 1rem 0;
+    font-size: 1.1rem;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border: none;
+    font-weight: var(--FW-2);
+    color: var(--CLR-DARK);
+    transition: color .3s ease-in-out;
+    border: none;
+}
+button:hover{
+    color: var(--CLR-ACCENT);
+}
+
+/*general styles*/
+body{
+    background-color: var(--CLR-bg);
+    background-image: url(../assets/images/background-pattern-desktop.svg);          
+    background-position: top;
+    background-repeat: no-repeat;
+    background-size: 100%;
+}
+main{
+    background-color: var(--CLR-WHITE);
+    border-radius: 1rem;
+    box-shadow: 0 0 10px 2px var(--CLR-MAIN-TRANSPARENT);
+}
+
+.accordion-container .accordion-item:not(:last-child){
+    border-bottom: 2px solid var(--CLR-bg);
+}
+
+.accordion-item{
+    min-width: 30px;
+}
+
+.minus-icon {
+    display: none;
+}
+.accordion-description {
+    background-color: var(--CLR-WHITE);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 200ms ease;
+}
+.btn-icon{
+    min-width: 40px;
+}
+
+@media (max-width: 540px){
+    body{
+        background-image: url(../assets/images/background-pattern-mobile.svg);
+    }
+    main{
+        margin: 1.5rem;
+    }
+}
